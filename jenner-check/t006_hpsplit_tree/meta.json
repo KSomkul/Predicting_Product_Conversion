@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_hpsplit_tree",
+  "source_file": "PPC_Code.sas",
+  "source_blob_sha": "450b6dd621219a57e0708ac24cf64d08ded5d8f1",
+  "source_commit": "35d8ed3cd7d93ba5522d68ff96233157c816b9e9",
+  "notes": "PPC_Code.sas data preparation, split and the unpruned PROC HPSPLIT decision tree on the training set. The patient file is confidential, so autoexec.sas builds 96 invented rows with the same column names in place of the PROC IMPORT; script.sas lines are copied from PPC_Code.sas unchanged."
+}

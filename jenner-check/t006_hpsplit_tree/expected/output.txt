@@ -1,0 +1,103 @@
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     1
+
+                                                   The FREQ Procedure
+
+                                          Table of cgm_conversion by Selected
+
+                                         cgm_conversion(CGM conversion: 0 or 1)
+                                                   Selected
+
+                                         Frequency|
+                                         Percent  |
+                                         Row Pct  |
+                                         Col Pct  |       0|       1|  Total
+                                         ---------+--------+--------+
+                                                0 |     15 |     47 |     62
+                                                  |  15.63 |  48.96 |  64.58
+                                                  |  24.19 |  75.81 |
+                                                  |  65.22 |  64.38 |
+                                         ---------+--------+--------+
+                                                1 |      8 |     26 |     34
+                                                  |   8.33 |  27.08 |  35.42
+                                                  |  23.53 |  76.47 |
+                                                  |  34.78 |  35.62 |
+                                         ---------+--------+--------+
+                                         Total          23       73       96
+                                                     23.96    76.04   100.00
+
+                                          DECISION TREE TRAINING SET, NO PRUNE  06:43 Wednesday, December 30, 2026     2
+
+
+                                                 The HPSPLIT Procedure
+
+Performance Information
+
+Execution Mode                  Single-Machine
+Number of Threads               2
+
+Data Access Information
+
+Data                    Engine  Role    Path
+WORK.TRAIN              PARQUET Input   On Client
+
+  Response variable: CGM conversion: 0 or 1
+  Class variable: Type of referrals
+  Class variable: Gender: Male or female
+  Class variable: DME Jurisdiction Map as of October 2017
+  Class variable: Type of insurance
+  Class variable: CGM conversion: 0 or 1
+  Predictor variable: Type of referrals
+  Predictor variable: Gender: Male or female
+  Predictor variable: DME Jurisdiction Map as of October 2017
+  Predictor variable: Age category
+  Predictor variable: Type of insurance
+
+Model Information
+Response Variable         CGM_CONVERSION
+Split Criterion           Entropy
+Pruning Method            None
+Number of Observations    61
+Subtree Evaluation Criterion      None
+Number of Branches                2
+Maximum Tree Depth Requested      10
+Maximum Tree Depth Achieved       9
+Tree Depth                        9
+Number of Leaves Before Pruning   28
+Number of Leaves After Pruning    28
+
+Number of Observations Read               61
+Number of Observations Used               61
+
+Predictors
+    1. REFERRAL_TYPE2
+    2. GENDER
+    3. MEDIJURI
+    4. AGE_CAT
+    5. INSURANCE_2
+
+Number of Leaves          28
+Final Tree Depth          9
+
+Model-Based Fit Statistics for Selected Tree
+
+  N Leaves     ASE  Mis-class  Sensitivity  Specificity  Entropy    Gini     RSS     AUC
+        28  0.0355     0.0656       0.9565       0.9211   0.1435  0.0710  4.3333  0.9903
+
+Confusion Matrices
+                 Actual                1          0   Error Rate
+Training         1                    22          1       0.0435
+                 0                     3         35       0.0789
+
+ROC / AUC by Class
+Class                               AUC
+1                              0.990275
+0                              0.990275
+
+Variable Importance
+Variable                     Importance       Relative
+referral_type2                 3.035344       1.000000
+insurance_2                    2.268930       0.747504
+MEDIJURI                       2.240614       0.738175
+age_cat                        1.627285       0.536112
+gender                         1.514147       0.498839
+

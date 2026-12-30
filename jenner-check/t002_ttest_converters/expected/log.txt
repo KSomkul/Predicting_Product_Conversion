@@ -1,0 +1,276 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the confidential patient file the script imports: 96 invented rows with the same column names. */
+4          libname Cproject ".";
+NOTE: Libref CPROJECT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9d0628c8bbb74685927e91b8746c19ca
+5          data cproject.ads;
+6          	length patientid 8 gender $6 method $20 diabetes_type $8 elig_waiver $15 pro_offer $12
+7          	       brand $40 state $2 referral_type $20 insurance $30;
+8          	format conversion_date start_date bill_date libre_prompt_date mmddyy10.;
+9          	do i = 1 to 96;
+10         		patientid = 1000 + i;
+11         		gender = ifc(mod(i*7,5) < 3, 'female', 'male');
+12         		diabetes_type = ifc(mod(i,3) = 0, 'Type I', 'Type II');
+13         		elig_waiver = ifc(mod(i,4) = 0, 'on waiver', 'not on waiver');
+14         		pro_offer = ifc(mod(i,5) = 0, 'noncompliant', 'compliant');
+15         		brand = scan('CONTOUR NEXT STRIPS 50CT|FREESTYLE NEO STRIPS 50CT|TRUE METRIX STRIPS 50CT|PRODIGY ALL-IN-ONE STRIPS 50CT|UNISTRIP STRIPS 50CT|RETAIL GUIDE STRIPS 50CT|EMBRACE STRIPS 50CT', mod(i,7)+1, '|');
+16         		if mod(i,11) = 0 then brand = ' ';
+17         		state = scan('NY|IL|TX|CA|FL|OH|WA|PA|GA|AZ', mod(i*3,10)+1, '|');
+18         		referral_type = scan('MARKETING|UHC Agent|HOSPITAL|PHYSICIAN|INTERNET|BROKER|Unknown|PHARMACY|INSURANCE BROKER', mod(i*5,9)+1, '|');
+19         		insurance = scan('MEDICARE PART B|AETNA PPO|MEDI-CAL HMO|BLUE CROSS|TRICARE|CIGNA|UNITED HEALTH', mod(i*3,7)+1, '|');
+20         		if mod(i,13) = 0 then insurance = ' ';
+21         		age = 8 + mod(i*17, 78);
+22         		insulin_usage = mod(i*5, 9);
+23         		times_testing = 1 + mod(i*3, 6);
+24         		if mod(i,17) = 0 then times_testing = .;
+25         		start_date = '01jan2012'd + mod(i*37, 2000);
+26         		bill_date = '01mar2019'd + mod(i, 40);
+27         		/* conversion odds depend on referral, age and insurance so the models have signal */
+28         		p = 0.15 + 0.25*(mod(i*5,9) in (2,3,4)) + 0.20*(age < 40) + 0.15*(mod(i*3,7) in (1,2));
+29         		if mod(i*29, 100) / 100 < p then do;
+30         			method = 'on CGM';
+31         			conversion_date = '01apr2019'd - mod(i, 60);
+32         			libre_prompt_date = conversion_date - 10;
+33         		end;
+34         		else do;
+35         			method = 'finger stick';
+36         			conversion_date = .;
+37         			if mod(i,6) = 0 then libre_prompt_date = '01feb2019'd; else libre_prompt_date = .;
+38         		end;
+39         		output;
+40         	end;
+41         	drop i p;
+42         run;
+
+NOTE: The data set CPROJECT.ADS has 96 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         %let data = cproject.ads;
+45
+46         %let data2 = cproject.clean;
+47
+48         *Group of continuous variables;
+49         %let var_num = age insulin_usage times_testing;
+50
+51         *Group of date variables;
+52         %let var_date = conversion_date start_date bill_date libre_prompt_date;
+53
+54         *Group of dichotomous variables;
+55         %let var_cat = gender method diabetes_type elig_waiver pro_offer;
+56
+57         *Group of categorical variables with multiple levels;
+58         %let var_cat2 = brand state referral_type insurance;
+59
+60         ** DATA STEP;
+61         data work.ads; set &data;
+62
+63         	* Creating A New Dependent Variable: Cgm_conversion;
+64         	cgm_conversion = conversion_date;
+65         	if conversion_date in (' ')
+66         	then cgm_conversion = 0; 	/* patients who did not convert to cgm */
+67         	else cgm_conversion = 1;	/* patients who converted to cgm */
+68
+69         	* Handling Categorical Variables;
+70         	* ~referral type from 35 to 3 categories;
+71         	referral_type2 = referral_type;
+72         	if referral_type in ('MARKETING' 'EMPLOYEE' 'INSURANCE COMPANY' 'DEXCOM' 'TRADE SHOW' 'DME' 'GAS CARD REFERRAL'
+73         						 'INSURANCE COMPANY' 'MANUFACTURER' 'INTERNET' 'PATIENT REFERRAL')
+74         		then referral_type2 = 'COMMERCIAL';
+75         	if referral_type in ('UHC Agent' 'ICA Agent' 'EDC Agent' 'MANAGED CARE BROK' 'INSURANCE BROKER')
+76         		then referral_type2 = 'AGENT';
+77         	if referral_type in ('HOME HEALTH' 'HOSPITAL' 'PHARMACY' 'PHARMACY PARTNER' 'BLIND CENTER' 'MANAGED CARE'
+78         						 'LTC' 'ASSISTED LIVING' 'CA MEDICAL GROUPS' 'MEDICAL GROUP' 'CLINIC' 'MEDICAID' 'MEDI-CAL'
+79         						 'ENDOCRINOLOGIST' 'HEALTHCARE PROFES' 'PHYSICIAN' 'CDE')
+80         		then referral_type2 = 'HCA';
+81         	if referral_type in ('MISCELLANEOUS' 'Unknown' 'ACQUISITION')
+82         		then referral_type2= 'OTHER';
+83
+84         	* ~insurance from 909 to 2 categories;
+85         	insurance_2=insurance;
+86         	if insurance IN (' ') then insurance_2='N/A';
+87         	else if index(insurance,'MEDI-CAL') then insurance_2='GOVERNMENT INS';
+88         	else if index(insurance,'MCAL') then insurance_2='GOVERNMENT INS';
+89         	else if index(insurance,'MEDICAID CA') then insurance_2='GOVERNMENT INS';
+90         	else if index(insurance,'MEDICARE') then insurance_2='GOVERNMENT INS';
+91         	else if index(insurance,'TRICARE') then insurance_2='GOVERNMENT INS';
+92         	else if index(insurance,'CHAMP VA') then insurance_2='GOVERNMENT INS';
+93         	else if index(insurance,'DUAL') then insurance_2='GOVERNMENT INS';
+94         	else if index(insurance,'MERIDIAN') then insurance_2='GOVERNMENT INS';
+95         	else if index(insurance,'MEDICAID MO') then insurance_2='GOVERNMENT INS';
+96         	else if index(insurance,'MEDICAID OR') then insurance_2='GOVERNMENT INS';
+97         	else if index(insurance,'MEDICAID SC') then insurance_2='GOVERNMENT INS';
+98         	else insurance_2='COMMERCIAL INS';
+99
+100        	* ~brands from 20 to 7 categories;
+101        	strip_brand = brand;
+102        	IF brand IN (' ')
+103        		THEN strip_brand='N/A';
+104        	IF brand IN ('ASSURE PLATINUM STRIPS 50CT' 'EMBRACE STRIPS 50CT' 'EVENCARE G3 STRIPS 50CT' 'NOVAMAX STRIPS 50CT' 'RETAIL PHARMACIST CHOICE STRIP')
+105        		THEN strip_brand='OTHER';
+106        	IF brand IN ('CONTOUR NEXT STRIPS 50CT' 'CONTOUR STRIPS 50CT' 'RETAIL CONTOUR NEXT STRIPS 50C' 'RETAIL CONTOUR STRIPS 50CT')
+107        		THEN strip_brand='CONTOUR';
+108        	IF brand IN ('FREESTYLE NEO STRIPS 25CT' 'FREESTYLE NEO STRIPS 50CT' 'RETAIL FREESTYLE LITE STRIPS 1')
+109        		THEN strip_brand='FREESTYLE';
+110        	IF brand IN ('MEDI-CAL TRUE METRIX STRIPS 50' 'RETAIL TRUE METRIX STRIPS 100C' 'RETAIL TRUE METRIX STRIPS 50CT' 'TRUE METRIX STRIPS 50CT' 'TRUE RESULT STRIPS 50CT')
+111        		THEN strip_brand='TRUE';
+112        	IF brand IN ('PRODIGY ALL-IN-ONE STRIPS 50CT')
+113        		THEN strip_brand='PRODIGY';
+114        	IF brand IN ('UNISTRIP STRIPS 50CT')
+115        		THEN strip_brand='UNISTRIP';
+116        	IF brand IN ('RETAIL GUIDE STRIPS 50CT')
+117        		THEN strip_brand='ACCU-CHEK';
+118
+119        	* ~states
+120        		Categorizing state into Medicare Jurisdictions: A, B, C, & D
+121        		Adding 'ny' and 'sd' into the "A" category;
+122        	IF state IN ('CT' 'DE' 'DC' 'ME' 'MD' 'MA' 'NH' 'NJ' 'NY' 'ny' 'PA' 'RI' 'VT') THEN MEDIJURI='A';
+123        	IF state IN ('IL' 'IN' 'KY' 'MI' 'MN' 'OH' 'WI') THEN MEDIJURI='B';
+124        	IF state IN ('AL' 'AR' 'CO' 'FL' 'GA' 'LA' 'MS' 'NM' 'NC' 'OK' 'PR' 'SC' 'TN' 'TX' 'VI' 'VA' 'WV') THEN MEDIJURI='C';
+125        	IF state IN ('AK' 'AS' 'AZ' 'CA' 'GU' 'HI' 'ID' 'IA' 'KS' 'MO' 'MT' 'NE' 'NV' 'ND' 'MP' 'OR' 'SD' 'sd' 'UT' 'WA' 'WY') THEN MEDIJURI='D';
+126
+127        	* ~method;
+128        	method_2 = method;
+129        	if method in ('on CGM') then method_2 = 'CGM';
+130        	else method_2 = 'SMBG';
+131
+132        	* Handling Continuous Variables;
+133        	* ~age
+134        		Categorizing age into 3 levels:
+135        		1.Children and young adults (1-26)
+136        		2.Adults(27-65)
+137        		3.Seniors(65+);
+138        	if 1<=age<27  then age_cat = 1;
+139        	if 27<=age<65  then age_cat = 2;
+140        	if age>=65  then age_cat = 3;
+141
+142        	* ~insulin_usage
+143        		Categorizing insulin age into 4 levels;
+144        	if insulin_usage = 0 then insulin_cat = 0;  	 /*patients who did not inject insulin*/
+145        	else if 1<=insulin_usage<6 then insulin_cat = 1; /*patients who injected insulin 1-6 times*/
+146        	else if insulin_usage>=6 then insulin_cat = 2;	 /*patients who injected insulin more than 6 times*/
+147        	else insulin_cat = 9;
+148
+149        	* Handling Date Variables;
+150        	* ~libre_prompt_date;
+151        	if libre_prompt_date in (.) then libre_prompt = 0;
+152        	else libre_prompt = 1; *creating a new cat var;
+153
+154        	* ~start_date & bill_date
+155        		transforming start_date & bill_date into time form variables;
+156        	member_inyears = round(yrdif(start_date, '30apr2019'd, 'Actual'),.1);
+157        	last_bill_indays = round(datdif(bill_date, '30apr2019'd, 'Actual'),.1);
+158        run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+
+NOTE: There were 96 observations read from the data set CPROJECT.ADS.
+NOTE: The data set WORK.ADS has 96 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+159        proc stdize data=work.ads out=work.out
+160            oprefix=Orig_			/* prefix for original variables */
+161            reponly					/* only replace; do not standardize */
+162           	method=median;			/* or MEAN, MINIMUM, MIDRANGE, etc. */
+163          	var times_testing;		/* you can list multiple variables to impute */
+164        	run;
+NOTE: The data set WORK.OUT has 96 observations and 29 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+165        data work.transform; set work.out;
+166        	if  times_testing ne 0 then do;
+167        		sqrt_times_test = sqrt(times_testing);
+168        		sq_times_test=(times_testing*times_testing);
+169        		log_times_test = log(times_testing);
+170        		inv_times_test = 1/(times_testing);
+171        		inv_sqrt_times_test= 1/(sqrt(times_testing));
+172        		inv_sq_times_test= 1/(times_testing*times_testing);
+173        		end;
+174        	else do;
+175        		sqrt_times_test = 0;
+176        		sq_times_test=0;
+177        		log_times_test = 0;
+178        		inv_times_test = 0;
+179        		inv_times_test=0;
+180        		inv_times_test=0;
+181        		end;
+182        run;
+
+NOTE: There were 96 observations read from the data set WORK.OUT.
+NOTE: The data set WORK.TRANSFORM has 96 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+183        data work.clean; set work.transform;;
+184        	label referral_type2 = 'Type of referrals';
+185        	label MEDIJURI = 'DME Jurisdiction Map as of October 2017';
+186        	label elig_waiver = 'Eligibility Waiver';
+187        	label pro_offer = 'Patient reorder opportunity offer';
+188        	label diabetes_type = 'Type of diabetes: T1D or T2D';
+189        	label gender = 'Gender: Male or female';
+190        	label insurance_2 = 'Type of insurance';
+191        	label strip_brand = 'Brand of testing strips';
+192        	label age_cat = 'Age category';
+193        	label method_2 = 'Type of method: SMBG or CGM';
+194        	label CGM_conversion = 'CGM conversion: 0 or 1';
+195        	label insulin_cat = 'Number of insulin injections per day';
+196        	label libre_prompt = 'Prompted to use Libre';
+197        	label times_testing = 'Finger pricks per day';
+198        	label sqrt_times_test = 'Time pricked finger with the square root unit';
+199        	label sq_times_test = 'Time pricked finger with the square unit';
+200        	label log_times_test = 'Time pricked finger with the log unit';
+201        	label inv_times_test = 'Time pricked finger with the inverse unit';
+202        	label inv_sqrt_times_test = 'Time pricked finger with the inverse of square root unit';
+203        	label inv_sq_times_test = 'Time pricked finger with the inverse of square unit';
+204        	label Orig_times_testing = 'Original times patients pricked finger per day';
+205        run;
+
+NOTE: There were 96 observations read from the data set WORK.TRANSFORM.
+NOTE: The data set WORK.CLEAN has 96 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+206        data cproject.clean; set work.clean; run;
+
+NOTE: There were 96 observations read from the data set WORK.CLEAN.
+NOTE: The data set CPROJECT.CLEAN has 96 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+207        proc sort data=&data2;
+208          by cgm_conversion;
+209        	run;
+NOTE: There were 96 observations read from the data set CPROJECT.CLEAN.
+NOTE: The data set CPROJECT.CLEAN has 96 observations and 35 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+210
+211        proc ttest data=&data2;
+212        	class cgm_conversion;
+213            var times_testing member_inyears last_bill_indays;
+214        	run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.37 seconds
+      cpu time            0.37 seconds
+      
+

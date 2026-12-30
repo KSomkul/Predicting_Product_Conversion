@@ -1,0 +1,86 @@
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     1
+
+                                                  The TTEST Procedure
+                                            Variable:  Finger pricks per day
+
+           CGM conversion: 0 or 1  Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+           ----------------------  -------------  --------  --------  --------  --------  --------  --------
+           0                                            62    2.4032    1.5091    0.1917    1.0000    4.0000
+           1                                            34    2.4118    1.5199    0.2607    1.0000    4.0000
+           Diff (1-2)              Pooled                   -0.00854    1.5129    0.3229                    
+           Diff (1-2)              Satterthwaite            -0.00854              0.3235                    
+
+           CGM conversion: 0 or 1  Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+           ----------------------  -------------  --------  --------  --------  --------  --------  --------
+           0                                        2.4032    2.0200    2.7865    1.5091    1.2824    1.8340
+           1                                        2.4118    1.8814    2.9421    1.5199    1.2259    2.0006
+           Diff (1-2)              Pooled         -0.00854   -0.6496    0.6325    1.5129    1.3241    1.7650
+           Diff (1-2)              Satterthwaite  -0.00854   -0.6542    0.6371                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            94     -0.03    0.9790
+                                 Satterthwaite  Unequal      67.631     -0.03    0.9790
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        33        61      1.01    0.9386
+
+
+                                               Variable:  member_inyears
+
+           CGM conversion: 0 or 1  Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+           ----------------------  -------------  --------  --------  --------  --------  --------  --------
+           0                                            62    4.7645    1.4018    0.1780    1.9000    7.2000
+           1                                            34    4.9000    1.5679    0.2689    2.0000    7.2000
+           Diff (1-2)              Pooled                    -0.1355    1.4622    0.3120                    
+           Diff (1-2)              Satterthwaite             -0.1355              0.3225                    
+
+           CGM conversion: 0 or 1  Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+           ----------------------  -------------  --------  --------  --------  --------  --------  --------
+           0                                        4.7645    4.4085    5.1205    1.4018    1.1912    1.7035
+           1                                        4.9000    4.3529    5.4471    1.5679    1.2646    2.0637
+           Diff (1-2)              Pooled          -0.1355   -0.7551    0.4841    1.4622    1.2798    1.7059
+           Diff (1-2)              Satterthwaite   -0.1355   -0.7801    0.5092                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            94     -0.43    0.6652
+                                 Satterthwaite  Unequal      61.844     -0.42    0.6758
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        33        61      1.25    0.4433
+
+
+                                              Variable:  last_bill_indays
+
+           CGM conversion: 0 or 1  Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+           ----------------------  -------------  --------  --------  --------  --------  --------  --------
+           0                                            62   41.6452   11.6057    1.4739   21.0000   60.0000
+           1                                            34   43.5882   11.4339    1.9609   22.0000   60.0000
+           Diff (1-2)              Pooled                    -1.9431   11.5457    2.4639                    
+           Diff (1-2)              Satterthwaite             -1.9431              2.4531                    
+
+           CGM conversion: 0 or 1  Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+           ----------------------  -------------  --------  --------  --------  --------  --------  --------
+           0                                       41.6452   38.6979   44.5925   11.6057    9.8621   14.1040
+           1                                       43.5882   39.5988   47.5777   11.4339    9.2223   15.0502
+           Diff (1-2)              Pooled          -1.9431   -6.8352    2.9490   11.5457   10.1049   13.4693
+           Diff (1-2)              Satterthwaite   -1.9431   -6.8369    2.9508                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            94     -0.79    0.4323
+                                 Satterthwaite  Unequal      68.921     -0.79    0.4310
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        61        33      1.03    0.9470
+

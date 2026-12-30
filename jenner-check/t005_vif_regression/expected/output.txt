@@ -1,0 +1,124 @@
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          strip_brand_num    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        1           8        8.33             8         8.33
+                                        2          12       12.50            20        20.83
+                                        3          12       12.50            32        33.33
+                                        4          13       13.54            45        46.88
+                                        5          13       13.54            58        60.42
+                                        6          13       13.54            71        73.96
+                                        7          12       12.50            83        86.46
+                                        8          13       13.54            96       100.00
+
+                                                                     Cumulative    Cumulative
+                           pro_offer_num    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       1          77       80.21            77        80.21
+                                       2          19       19.79            96       100.00
+
+                                                                      Cumulative    Cumulative
+                          elig_waiver_num    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        1          72       75.00            72        75.00
+                                        2          24       25.00            96       100.00
+
+                                                                       Cumulative    Cumulative
+                         Diabetes_type_num    Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                                         1          32       33.33            32        33.33
+                                         2          64       66.67            96       100.00
+
+                                                                    Cumulative    Cumulative
+                           MEDIJURI_num    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      1          18       18.75            18        18.75
+                                      2          19       19.79            37        38.54
+                                      3          29       30.21            66        68.75
+                                      4          30       31.25            96       100.00
+
+                                                                   Cumulative    Cumulative
+                            gender_num    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     1          38       39.58            38        39.58
+                                     2          58       60.42            96       100.00
+
+                                                                       Cumulative    Cumulative
+                        referral_type2_num    Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                                         1          20       23.53            20        23.53
+                                         2          21       24.71            41        48.24
+                                         3          33       38.82            74        87.06
+                                         4          11       12.94            85       100.00
+
+                                                 Frequency Missing = 11
+
+                                                                     Cumulative    Cumulative
+                           insurance_num    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       1          37       38.54            37        38.54
+                                       2          52       54.17            89        92.71
+                                       3           7        7.29            96       100.00
+
+                                          Number of insulin injections per day
+
+                                                                    Cumulative    Cumulative
+                            insulin_cat    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                      0          10       10.42            10        10.42
+                                      1          54       56.25            64        66.67
+                                      2          32       33.33            96       100.00
+
+                                                                   Cumulative    Cumulative
+                            method_num    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     1          34       35.42            34        35.42
+                                     2          62       64.58            96       100.00
+                                                       VIF table                06:43 Wednesday, December 30, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                               Dependent Variable: cgm_conversion CGM conversion: 0 or 1                                
+
+                                  Number of Observations Read                       96
+                                  Number of Observations Used                       85
+                                  Number of Observations with Missing Values        11
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                  15  19.41176   1.29412     Infty    <.0001
+                           Error                  69         0         0                    
+                           Corrected Total        84  19.41176                              
+
+                               Root MSE                   0    R-Square            1.0000
+                               Dependent Mean       0.35294    Adj R-Sq            1.0000
+                               Coeff Var                  0
+
+                                                  Parameter Estimates                                                   
+
+                                                                      Parameter  Standard                       Variance
+Variable            Label                                       DF     Estimate     Error   t Value  Pr > |t|  Inflation
+------------------  ------------------------------------  --------  -----------  --------  --------  --------  ---------
+Intercept           Intercept                                    1      2.00000         0     Infty    <.0001          0
+strip_brand_num                                                  1  4.67074E-18         0     Infty    <.0001    1.28484
+pro_offer_num                                                    1  1.67553E-15         0     Infty    <.0001    2.32084
+elig_waiver_num                                                  1  -1.2649E-15         0    -Infty    <.0001    1.49440
+Diabetes_type_num                                                1            0         0         .         .    2.11445
+MEDIJURI_num                                                     1  7.87823E-16         0     Infty    <.0001    1.94941
+gender_num                                                       1  -1.8909E-15         0    -Infty    <.0001    1.58620
+referral_type2_num                                               1  -2.5421E-17         0    -Infty    <.0001    2.33791
+libre_prompt        Prompted to use Libre                        1  -1.5075E-15         0    -Infty    <.0001    4.25001
+age_cat             Age category                                 1  2.79661E-17         0     Infty    <.0001    1.10463
+insurance_num                                                    1  3.57439E-16         0     Infty    <.0001    1.36109
+insulin_cat         Number of insulin injections per day         1  -4.1601E-16         0    -Infty    <.0001    2.45657
+times_testing       Finger pricks per day                        1   -5.147E-16         0    -Infty    <.0001    1.67887
+member_inyears                                                   1  5.72864E-16         0     Infty    <.0001    1.04370
+last_bill_indays                                                 1   5.3946E-17         0     Infty    <.0001    1.09692
+method_num                                                       1     -1.00000         0    -Infty    <.0001    3.89288
+

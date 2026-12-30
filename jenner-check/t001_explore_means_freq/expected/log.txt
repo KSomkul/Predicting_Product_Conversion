@@ -1,0 +1,119 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Stand-in for the confidential patient file the script imports: 96 invented rows with the same column names. */
+4          libname Cproject ".";
+NOTE: Libref CPROJECT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_4ba93bc82bcb4869b138deb854766d04
+5          data cproject.ads;
+6          	length patientid 8 gender $6 method $20 diabetes_type $8 elig_waiver $15 pro_offer $12
+7          	       brand $40 state $2 referral_type $20 insurance $30;
+8          	format conversion_date start_date bill_date libre_prompt_date mmddyy10.;
+9          	do i = 1 to 96;
+10         		patientid = 1000 + i;
+11         		gender = ifc(mod(i*7,5) < 3, 'female', 'male');
+12         		diabetes_type = ifc(mod(i,3) = 0, 'Type I', 'Type II');
+13         		elig_waiver = ifc(mod(i,4) = 0, 'on waiver', 'not on waiver');
+14         		pro_offer = ifc(mod(i,5) = 0, 'noncompliant', 'compliant');
+15         		brand = scan('CONTOUR NEXT STRIPS 50CT|FREESTYLE NEO STRIPS 50CT|TRUE METRIX STRIPS 50CT|PRODIGY ALL-IN-ONE STRIPS 50CT|UNISTRIP STRIPS 50CT|RETAIL GUIDE STRIPS 50CT|EMBRACE STRIPS 50CT', mod(i,7)+1, '|');
+16         		if mod(i,11) = 0 then brand = ' ';
+17         		state = scan('NY|IL|TX|CA|FL|OH|WA|PA|GA|AZ', mod(i*3,10)+1, '|');
+18         		referral_type = scan('MARKETING|UHC Agent|HOSPITAL|PHYSICIAN|INTERNET|BROKER|Unknown|PHARMACY|INSURANCE BROKER', mod(i*5,9)+1, '|');
+19         		insurance = scan('MEDICARE PART B|AETNA PPO|MEDI-CAL HMO|BLUE CROSS|TRICARE|CIGNA|UNITED HEALTH', mod(i*3,7)+1, '|');
+20         		if mod(i,13) = 0 then insurance = ' ';
+21         		age = 8 + mod(i*17, 78);
+22         		insulin_usage = mod(i*5, 9);
+23         		times_testing = 1 + mod(i*3, 6);
+24         		if mod(i,17) = 0 then times_testing = .;
+25         		start_date = '01jan2012'd + mod(i*37, 2000);
+26         		bill_date = '01mar2019'd + mod(i, 40);
+27         		/* conversion odds depend on referral, age and insurance so the models have signal */
+28         		p = 0.15 + 0.25*(mod(i*5,9) in (2,3,4)) + 0.20*(age < 40) + 0.15*(mod(i*3,7) in (1,2));
+29         		if mod(i*29, 100) / 100 < p then do;
+30         			method = 'on CGM';
+31         			conversion_date = '01apr2019'd - mod(i, 60);
+32         			libre_prompt_date = conversion_date - 10;
+33         		end;
+34         		else do;
+35         			method = 'finger stick';
+36         			conversion_date = .;
+37         			if mod(i,6) = 0 then libre_prompt_date = '01feb2019'd; else libre_prompt_date = .;
+38         		end;
+39         		output;
+40         	end;
+41         	drop i p;
+42         run;
+
+NOTE: The data set CPROJECT.ADS has 96 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         %let data = cproject.ads;
+45
+46         %let data2 = cproject.clean;
+47
+48         *Group of continuous variables;
+49         %let var_num = age insulin_usage times_testing;
+50
+51         *Group of date variables;
+52         %let var_date = conversion_date start_date bill_date libre_prompt_date;
+53
+54         *Group of dichotomous variables;
+55         %let var_cat = gender method diabetes_type elig_waiver pro_offer;
+56
+57         *Group of categorical variables with multiple levels;
+58         %let var_cat2 = brand state referral_type insurance;
+59
+60         proc means data= &data n nmiss min mean median max;
+61         	var &var_num;
+62         	run;
+NOTE: There were 96 observations read from the data set CPROJECT.ADS.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63
+64         ** CHECKING CATEGORICAL VARIABLES;
+65         proc freq data=&data;
+66         	table &var_cat;
+67         	run;
+NOTE: There were 96 observations read from the data set CPROJECT.ADS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         proc freq data=&data order=freq nlevels;
+70         	table &var_cat2;
+71         	run;
+NOTE: There were 96 observations read from the data set CPROJECT.ADS.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72         proc tabulate data=&data;
+73         	var &var_date;
+74         	table &var_date ,n nmiss (min mean median max)*f=mmddyy10.;
+75         	run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76         proc univariate data=&data;
+77         	var &var_num;
+78         	histogram / normal;
+79         	run;
+NOTE: There were 96 observations read from the data set CPROJECT.ADS.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
