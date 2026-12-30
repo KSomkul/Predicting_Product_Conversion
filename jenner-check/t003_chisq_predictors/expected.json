@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30T06:44:07.179465Z",
+  "_captured_run_id": "r_ed82a60a701f45959c6526a1c65e8961",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set CPROJECT.ADS has 96 observations and 17 variables.",
+    "NOTE: PROCEDURE FREQ used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

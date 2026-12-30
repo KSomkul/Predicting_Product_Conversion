@@ -1,0 +1,432 @@
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     1
+
+                                                  The MEANS Procedure
+
+                                        N
+              Variable          N    Miss         Minimum            Mean          Median         Maximum
+              -------------------------------------------------------------------------------------------
+              age              96       0       8.0000000      46.8125000      46.5000000      85.0000000
+              insulin_usage    96       0               0       4.0000000       4.0000000       8.0000000
+              times_testing    91       5       1.0000000       2.4835165       1.0000000       4.0000000
+              -------------------------------------------------------------------------------------------
+
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              gender    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              female          58       60.42            58        60.42
+                              male            38       39.58            96       100.00
+
+                                                                    Cumulative    Cumulative
+                           method          Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           finger stick          62       64.58            62        64.58
+                           on CGM                34       35.42            96       100.00
+
+                                                                     Cumulative    Cumulative
+                           diabetes_type    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Type I                 32       33.33            32        33.33
+                           Type II                64       66.67            96       100.00
+
+                                                                     Cumulative    Cumulative
+                           elig_waiver      Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           not on waiver          72       75.00            72        75.00
+                           on waiver              24       25.00            96       100.00
+
+                                                                    Cumulative    Cumulative
+                           pro_offer       Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           compliant             77       80.21            77        80.21
+                           noncompliant          19       19.79            96       100.00
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     3
+
+                                                   The FREQ Procedure
+
+Number of Variable Levels
+
+                                    Missing   Nonmissing
+Variable                 Levels      Levels       Levels
+--------------------------------------------------------
+brand                         8           1            7
+state                        10           0           10
+referral_type                 9           0            9
+insurance                     8           1            7
+
+
+                                                                             Cumulative    Cumulative
+                  brand                             Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                  FREESTYLE NEO STRIPS 50CT               13       14.77            13        14.77
+                  PRODIGY ALL-IN-ONE STRIPS 50CT          13       14.77            26        29.55
+                  RETAIL GUIDE STRIPS 50CT                13       14.77            39        44.32
+                  TRUE METRIX STRIPS 50CT                 13       14.77            52        59.09
+                  CONTOUR NEXT STRIPS 50CT                12       13.64            64        72.73
+                  EMBRACE STRIPS 50CT                     12       13.64            76        86.36
+                  UNISTRIP STRIPS 50CT                    12       13.64            88       100.00
+
+                                                 Frequency Missing = 8
+
+                                                                 Cumulative    Cumulative
+                               state    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               AZ             10       10.42            10        10.42
+                               CA             10       10.42            20        20.83
+                               GA             10       10.42            30        31.25
+                               OH             10       10.42            40        41.67
+                               TX             10       10.42            50        52.08
+                               WA             10       10.42            60        62.50
+                               FL              9        9.38            69        71.88
+                               IL              9        9.38            78        81.25
+                               NY              9        9.38            87        90.63
+                               PA              9        9.38            96       100.00
+
+                                                                      Cumulative    Cumulative
+                         referral_type       Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         BROKER                    11       11.46            11        11.46
+                         HOSPITAL                  11       11.46            22        22.92
+                         PHARMACY                  11       11.46            33        34.38
+                         PHYSICIAN                 11       11.46            44        45.83
+                         UHC Agent                 11       11.46            55        57.29
+                         Unknown                   11       11.46            66        68.75
+                         INSURANCE BROKER          10       10.42            76        79.17
+                         INTERNET                  10       10.42            86        89.58
+                         MARKETING                 10       10.42            96       100.00
+
+                                                                      Cumulative    Cumulative
+                          insurance          Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          AETNA PPO                13       14.61            13        14.61
+                          BLUE CROSS               13       14.61            26        29.21
+                          CIGNA                    13       14.61            39        43.82
+                          MEDI-CAL HMO             13       14.61            52        58.43
+                          UNITED HEALTH            13       14.61            65        73.03
+                          MEDICARE PART B          12       13.48            77        86.52
+                          TRICARE                  12       13.48            89       100.00
+
+                                                 Frequency Missing = 7
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     4
+
+              --------------------------------------------------------------------------------------------
+              |                            |   N    | NMiss  |   Min    |   Mean   |  Median  |   Max    |
+              |----------------------------+--------+--------+----------+----------+----------+----------|
+              |conversion_date             |   34.00|   62.00|02/01/2019|03/06/2019|03/09/2019|04/01/2019|
+              |----------------------------+--------+--------+----------+----------+----------+----------|
+              |start_date                  |   96.00|    0.00|02/05/2012|07/08/2014|06/24/2014|06/21/2017|
+              |----------------------------+--------+--------+----------+----------+----------+----------|
+              |bill_date                   |   96.00|    0.00|03/01/2019|03/18/2019|03/17/2019|04/09/2019|
+              |----------------------------+--------+--------+----------+----------+----------+----------|
+              |libre_prompt_date           |   46.00|   50.00|01/22/2019|02/18/2019|02/16/2019|03/22/2019|
+              --------------------------------------------------------------------------------------------
+
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  age
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                  46.8125    Sum Observations          4494
+                            Std Deviation      22.5483399    Variance            508.427632
+                            Skewness           -0.0055628    Kurtosis             -1.201498
+                            Uncorrected SS         258676    Corrected SS         48300.625
+                            Coeff Variation    48.1673482    Std Error Mean       2.3013303
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     46.81250     Std Deviation           22.54834
+                                 Median   46.50000     Variance               508.42763
+                                 Mode     12.00000     Range                   77.00000
+                                                       Interquartile Range     38.50000
+
+                        Note: The mode displayed is the smallest of 18 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t   20.3415    Pr > |t|    <.0001
+                                    Sign           M        48    Pr >= |M|   <.0001
+                                    Signed Rank    S      2328    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          85.0
+                                                 99%               85.0
+                                                 95%               82.0
+                                                 90%               78.0
+                                                 75% Q3            66.0
+                                                 50% Median        46.5
+                                                 25% Q1            27.5
+                                                 10%               15.0
+                                                 5%                12.0
+                                                 1%                 8.0
+                                                 0% Min             8.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                              8       78           82       64
+                                              9       23           83        9
+                                             10       46           83       87
+                                             11       69           84       32
+                                             12       92           85       55
+
+
+
+
+      Fitted Normal Distribution for age
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu         46.8125
+Std Dev     Sigma     22.54834
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.06730112   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.14325313   Pr > W-Sq      0.030
+Anderson-Darling    A-Sq    1.05570493   Pr > A-Sq      0.009
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      8.00000     -5.64278
+     5.0     12.00000      9.72378
+    10.0     15.00000     17.91564
+    25.0     27.50000     31.60388
+    50.0     46.50000     46.81250
+    75.0     66.00000     62.02112
+    90.0     78.00000     75.70936
+    95.0     82.00000     83.90122
+    99.0     85.00000     99.26778
+
+
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     6
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  insulin_usage
+
+                                                        Moments
+
+                            N                          96    Sum Weights                 96
+                            Mean                        4    Sum Observations           384
+                            Std Deviation      2.57109438    Variance            6.61052632
+                            Skewness                    0    Kurtosis            -1.2301825
+                            Uncorrected SS           2164    Corrected SS               628
+                            Coeff Variation    64.2773595    Std Error Mean      0.26241122
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     4.000000     Std Deviation            2.57109
+                                 Median   4.000000     Variance                 6.61053
+                                 Mode     1.000000     Range                    8.00000
+                                                       Interquartile Range      4.00000
+
+                        Note: The mode displayed is the smallest of 6 modes with a count of 11.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  15.24325    Pr > |t|    <.0001
+                                    Sign           M        43    Pr >= |M|   <.0001
+                                    Signed Rank    S    1870.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max             8
+                                                 99%                  8
+                                                 95%                  8
+                                                 90%                  8
+                                                 75% Q3               6
+                                                 50% Median           4
+                                                 25% Q1               2
+                                                 10%                  0
+                                                 5%                   0
+                                                 1%                   0
+                                                 0% Min               0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                              0       90            8       52
+                                              0       81            8       61
+                                              0       72            8       70
+                                              0       63            8       79
+                                              0       54            8       88
+
+
+
+
+      Fitted Normal Distribution for insulin_usage
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu               4
+Std Dev     Sigma     2.571094
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.11501312   Pr > D        <0.010
+Cramer-von Mises    W-Sq     0.2474738   Pr > W-Sq     <0.005
+Anderson-Darling    A-Sq    1.75558969   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      0.00000     -1.98126
+     5.0      0.00000     -0.22907
+    10.0      0.00000      0.70501
+    25.0      2.00000      2.26582
+    50.0      4.00000      4.00000
+    75.0      6.00000      5.73418
+    90.0      8.00000      7.29499
+    95.0      8.00000      8.22907
+    99.0      8.00000      9.98126
+
+
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     7
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  times_testing
+
+                                                        Moments
+
+                            N                          91    Sum Weights                 91
+                            Mean               2.48351648    Sum Observations           226
+                            Std Deviation      1.50821924    Variance            2.27472527
+                            Skewness           0.02234945    Kurtosis            -2.0449438
+                            Uncorrected SS            766    Corrected SS        204.725275
+                            Coeff Variation    60.7291818    Std Error Mean      0.15810434
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     2.483516     Std Deviation            1.50822
+                                 Median   1.000000     Variance                 2.27473
+                                 Mode     1.000000     Range                    3.00000
+                                                       Interquartile Range      3.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  15.70809    Pr > |t|    <.0001
+                                    Sign           M      45.5    Pr >= |M|   <.0001
+                                    Signed Rank    S      2093    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max             4
+                                                 99%                  4
+                                                 95%                  4
+                                                 90%                  4
+                                                 75% Q3               4
+                                                 50% Median           1
+                                                 25% Q1               1
+                                                 10%                  1
+                                                 5%                   1
+                                                 1%                   1
+                                                 0% Min               1
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                              1       96            4       87
+                                              1       94            4       89
+                                              1       92            4       91
+                                              1       90            4       93
+                                              1       88            4       95
+
+
+                                                     Missing Values
+ 
+                                                         -----Percent Of-----
+                                          Missing                    Missing
+                                            Value   Count  All Obs       Obs
+
+                                                .       5     5.21    100.00
+
+
+
+
+      Fitted Normal Distribution for times_testing
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        2.483516
+Std Dev     Sigma     1.508219
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.34284362   Pr > D        <0.010
+Cramer-von Mises    W-Sq    2.63376864   Pr > W-Sq     <0.005
+Anderson-Darling    A-Sq    16.1853003   Pr > A-Sq     <0.005
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      1.00000     -1.02513
+     5.0      1.00000      0.00272
+    10.0      1.00000      0.55066
+    25.0      1.00000      1.46624
+    50.0      1.00000      2.48352
+    75.0      4.00000      3.50079
+    90.0      4.00000      4.41638
+    95.0      4.00000      4.96432
+    99.0      4.00000      5.99216
+

@@ -1,0 +1,549 @@
+                                                   The Jenner System            06:43 Wednesday, December 30, 2026     1
+
+                                                   The FREQ Procedure
+
+                                       Table of referral_type2 by cgm_conversion
+
+                                   referral_type2(Type of referrals)
+                                              cgm_conversion(CGM conversion: 0 or 1)
+
+                                   Frequency |
+                                   Percent   |
+                                   Row Pct   |
+                                   Col Pct   |       0|       1|  Total
+                                   ----------+--------+--------+
+                                   AGENT     |     13 |      6 |     19
+                                             |  16.46 |   7.59 |  24.05
+                                             |  68.42 |  31.58 |
+                                             |  26.53 |  20.00 |
+                                   ----------+--------+--------+
+                                   BROKER    |      6 |      4 |     10
+                                             |   7.59 |   5.06 |  12.66
+                                             |  60.00 |  40.00 |
+                                             |  12.24 |  13.33 |
+                                   ----------+--------+--------+
+                                   COMMERCIAL|     13 |      6 |     19
+                                             |  16.46 |   7.59 |  24.05
+                                             |  68.42 |  31.58 |
+                                             |  26.53 |  20.00 |
+                                   ----------+--------+--------+
+                                   HCA       |     17 |     14 |     31
+                                             |  21.52 |  17.72 |  39.24
+                                             |  54.84 |  45.16 |
+                                             |  34.69 |  46.67 |
+                                   ----------+--------+--------+
+                                   Total           49       30       79
+                                                62.03    37.97   100.00
+
+
+                                Statistics for Table of referral_type2 by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     3      1.3571    0.7156
+                                 Likelihood Ratio Chi-Square    3      1.3602    0.7149
+                                 Mantel-Haenszel Chi-Square     1      0.7343    0.3915
+                                 Phi Coefficient                       0.1311
+                                 Contingency Coefficient               0.1300
+                                 Cramer's V                            0.1311
+
+                                                    Sample Size = 79
+
+
+                                           Table of gender by cgm_conversion
+
+                                    gender(Gender: Male or female)
+                                              cgm_conversion(CGM conversion: 0 or 1)
+
+                                    Frequency|
+                                    Percent  |
+                                    Row Pct  |
+                                    Col Pct  |       0|       1|  Total
+                                    ---------+--------+--------+
+                                    female   |     26 |     20 |     46
+                                             |  32.91 |  25.32 |  58.23
+                                             |  56.52 |  43.48 |
+                                             |  53.06 |  66.67 |
+                                    ---------+--------+--------+
+                                    male     |     23 |     10 |     33
+                                             |  29.11 |  12.66 |  41.77
+                                             |  69.70 |  30.30 |
+                                             |  46.94 |  33.33 |
+                                    ---------+--------+--------+
+                                    Total          49       30       79
+                                                62.03    37.97   100.00
+
+
+                                    Statistics for Table of gender by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      1.4161    0.2340
+                                 Likelihood Ratio Chi-Square    1      1.4328    0.2313
+                                 Continuity Adj. Chi-Square     1      0.9120    0.3396
+                                 Mantel-Haenszel Chi-Square     1      1.3982    0.2370
+                                 Phi Coefficient                      -0.1339
+                                 Contingency Coefficient               0.1327
+                                 Cramer's V                           -0.1339
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        26
+                                           Left-sided Pr <= F          0.1699
+                                           Right-sided Pr >= F         0.9237
+
+                                           Table Probability (P)       0.0936
+                                           Two-sided Pr <= P           0.2516
+
+                                                    Sample Size = 79
+
+
+                                          Table of MEDIJURI by cgm_conversion
+
+                                   MEDIJURI(DME Jurisdiction Map as of October 2017)
+                                             cgm_conversion(CGM conversion: 0 or 1)
+
+                                   Frequency|
+                                   Percent  |
+                                   Row Pct  |
+                                   Col Pct  |       0|       1|  Total
+                                   ---------+--------+--------+
+                                   A        |      9 |      7 |     16
+                                            |  11.39 |   8.86 |  20.25
+                                            |  56.25 |  43.75 |
+                                            |  18.37 |  23.33 |
+                                   ---------+--------+--------+
+                                   B        |     10 |      6 |     16
+                                            |  12.66 |   7.59 |  20.25
+                                            |  62.50 |  37.50 |
+                                            |  20.41 |  20.00 |
+                                   ---------+--------+--------+
+                                   C        |     15 |      9 |     24
+                                            |  18.99 |  11.39 |  30.38
+                                            |  62.50 |  37.50 |
+                                            |  30.61 |  30.00 |
+                                   ---------+--------+--------+
+                                   D        |     15 |      8 |     23
+                                            |  18.99 |  10.13 |  29.11
+                                            |  65.22 |  34.78 |
+                                            |  30.61 |  26.67 |
+                                   ---------+--------+--------+
+                                   Total          49       30       79
+                                               62.03    37.97   100.00
+
+
+                                   Statistics for Table of MEDIJURI by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     3      0.3299    0.9543
+                                 Likelihood Ratio Chi-Square    3      0.3273    0.9548
+                                 Mantel-Haenszel Chi-Square     1      0.2769    0.5987
+                                 Phi Coefficient                       0.0646
+                                 Contingency Coefficient               0.0645
+                                 Cramer's V                            0.0646
+
+                                                    Sample Size = 79
+
+
+                                           Table of age_cat by cgm_conversion
+
+                                    age_cat(Age category)
+                                              cgm_conversion(CGM conversion: 0 or 1)
+
+                                    Frequency|
+                                    Percent  |
+                                    Row Pct  |
+                                    Col Pct  |       0|       1|  Total
+                                    ---------+--------+--------+
+                                           1 |     10 |     11 |     21
+                                             |  12.66 |  13.92 |  26.58
+                                             |  47.62 |  52.38 |
+                                             |  20.41 |  36.67 |
+                                    ---------+--------+--------+
+                                           2 |     22 |     12 |     34
+                                             |  27.85 |  15.19 |  43.04
+                                             |  64.71 |  35.29 |
+                                             |  44.90 |  40.00 |
+                                    ---------+--------+--------+
+                                           3 |     17 |      7 |     24
+                                             |  21.52 |   8.86 |  30.38
+                                             |  70.83 |  29.17 |
+                                             |  34.69 |  23.33 |
+                                    ---------+--------+--------+
+                                    Total          49       30       79
+                                                62.03    37.97   100.00
+
+
+                                   Statistics for Table of age_cat by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     2      2.7446    0.2535
+                                 Likelihood Ratio Chi-Square    2      2.7145    0.2574
+                                 Mantel-Haenszel Chi-Square     1      2.4666    0.1163
+                                 Phi Coefficient                       0.1864
+                                 Contingency Coefficient               0.1832
+                                 Cramer's V                            0.1864
+
+                                                    Sample Size = 79
+
+
+                                        Table of diabetes_type by cgm_conversion
+
+                                    diabetes_type(Type of diabetes: T1D or T2D)
+                                              cgm_conversion(CGM conversion: 0 or 1)
+
+                                    Frequency|
+                                    Percent  |
+                                    Row Pct  |
+                                    Col Pct  |       0|       1|  Total
+                                    ---------+--------+--------+
+                                    Type I   |     12 |      8 |     20
+                                             |  15.19 |  10.13 |  25.32
+                                             |  60.00 |  40.00 |
+                                             |  24.49 |  26.67 |
+                                    ---------+--------+--------+
+                                    Type II  |     37 |     22 |     59
+                                             |  46.84 |  27.85 |  74.68
+                                             |  62.71 |  37.29 |
+                                             |  75.51 |  73.33 |
+                                    ---------+--------+--------+
+                                    Total          49       30       79
+                                                62.03    37.97   100.00
+
+
+                                Statistics for Table of diabetes_type by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.0466    0.8290
+                                 Likelihood Ratio Chi-Square    1      0.0464    0.8294
+                                 Continuity Adj. Chi-Square     1      0.0000    1.0000
+                                 Mantel-Haenszel Chi-Square     1      0.0460    0.8301
+                                 Phi Coefficient                      -0.0243
+                                 Contingency Coefficient               0.0243
+                                 Cramer's V                           -0.0243
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        12
+                                           Left-sided Pr <= F          0.5158
+                                           Right-sided Pr >= F         0.6879
+
+                                           Table Probability (P)       0.2037
+                                           Two-sided Pr <= P           1.0000
+
+                                                    Sample Size = 79
+
+
+                                         Table of elig_waiver by cgm_conversion
+
+                                  elig_waiver(Eligibility Waiver)
+                                                cgm_conversion(CGM conversion: 0 or 1)
+
+                                  Frequency    |
+                                  Percent      |
+                                  Row Pct      |
+                                  Col Pct      |       0|       1|  Total
+                                  -------------+--------+--------+
+                                  not on waiver|     36 |     23 |     59
+                                               |  45.57 |  29.11 |  74.68
+                                               |  61.02 |  38.98 |
+                                               |  73.47 |  76.67 |
+                                  -------------+--------+--------+
+                                  on waiver    |     13 |      7 |     20
+                                               |  16.46 |   8.86 |  25.32
+                                               |  65.00 |  35.00 |
+                                               |  26.53 |  23.33 |
+                                  -------------+--------+--------+
+                                  Total              49       30       79
+                                                  62.03    37.97   100.00
+
+
+                                 Statistics for Table of elig_waiver by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.1006    0.7511
+                                 Likelihood Ratio Chi-Square    1      0.1013    0.7502
+                                 Continuity Adj. Chi-Square     1      0.0026    0.9596
+                                 Mantel-Haenszel Chi-Square     1      0.0993    0.7526
+                                 Phi Coefficient                      -0.0357
+                                 Contingency Coefficient               0.0357
+                                 Cramer's V                           -0.0357
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        36
+                                           Left-sided Pr <= F          0.4842
+                                           Right-sided Pr >= F         0.7174
+
+                                           Table Probability (P)       0.2016
+                                           Two-sided Pr <= P           0.7963
+
+                                                    Sample Size = 79
+
+
+                                          Table of pro_offer by cgm_conversion
+
+                                  pro_offer(Patient reorder opportunity offer)
+                                               cgm_conversion(CGM conversion: 0 or 1)
+
+                                  Frequency   |
+                                  Percent     |
+                                  Row Pct     |
+                                  Col Pct     |       0|       1|  Total
+                                  ------------+--------+--------+
+                                  compliant   |     41 |     22 |     63
+                                              |  51.90 |  27.85 |  79.75
+                                              |  65.08 |  34.92 |
+                                              |  83.67 |  73.33 |
+                                  ------------+--------+--------+
+                                  noncompliant|      8 |      8 |     16
+                                              |  10.13 |  10.13 |  20.25
+                                              |  50.00 |  50.00 |
+                                              |  16.33 |  26.67 |
+                                  ------------+--------+--------+
+                                  Total             49       30       79
+                                                 62.03    37.97   100.00
+
+
+                                  Statistics for Table of pro_offer by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      1.2318    0.2671
+                                 Likelihood Ratio Chi-Square    1      1.2056    0.2722
+                                 Continuity Adj. Chi-Square     1      0.6748    0.4114
+                                 Mantel-Haenszel Chi-Square     1      1.2162    0.2701
+                                 Phi Coefficient                       0.1249
+                                 Contingency Coefficient               0.1239
+                                 Cramer's V                            0.1249
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        41
+                                           Left-sided Pr <= F          0.9177
+                                           Right-sided Pr >= F         0.2046
+
+                                           Table Probability (P)       0.1224
+                                           Two-sided Pr <= P           0.3873
+
+                                                    Sample Size = 79
+
+
+                                        Table of libre_prompt by cgm_conversion
+
+                                    libre_prompt(Prompted to use Libre)
+                                              cgm_conversion(CGM conversion: 0 or 1)
+
+                                    Frequency|
+                                    Percent  |
+                                    Row Pct  |
+                                    Col Pct  |       0|       1|  Total
+                                    ---------+--------+--------+
+                                           0 |     42 |      0 |     42
+                                             |  53.16 |   0.00 |  53.16
+                                             | 100.00 |   0.00 |
+                                             |  85.71 |   0.00 |
+                                    ---------+--------+--------+
+                                           1 |      7 |     30 |     37
+                                             |   8.86 |  37.97 |  46.84
+                                             |  18.92 |  81.08 |
+                                             |  14.29 | 100.00 |
+                                    ---------+--------+--------+
+                                    Total          49       30       79
+                                                62.03    37.97   100.00
+
+
+                                 Statistics for Table of libre_prompt by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1     54.9035    <.0001
+                                 Likelihood Ratio Chi-Square    1     69.0092    <.0001
+                                 Continuity Adj. Chi-Square     1     51.5151    <.0001
+                                 Mantel-Haenszel Chi-Square     1     54.2085    <.0001
+                                 Phi Coefficient                       0.8337
+                                 Contingency Coefficient               0.6403
+                                 Cramer's V                            0.8337
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        42
+                                           Left-sided Pr <= F          1.0000
+                                           Right-sided Pr >= F         <.0001
+
+                                           Table Probability (P)       <.0001
+                                           Two-sided Pr <= P           <.0001
+
+                                                    Sample Size = 79
+
+
+                                         Table of insulin_cat by cgm_conversion
+
+                                   insulin_cat(Number of insulin injections per day)
+                                             cgm_conversion(CGM conversion: 0 or 1)
+
+                                   Frequency|
+                                   Percent  |
+                                   Row Pct  |
+                                   Col Pct  |       0|       1|  Total
+                                   ---------+--------+--------+
+                                          0 |      8 |      2 |     10
+                                            |  10.13 |   2.53 |  12.66
+                                            |  80.00 |  20.00 |
+                                            |  16.33 |   6.67 |
+                                   ---------+--------+--------+
+                                          1 |     26 |     23 |     49
+                                            |  32.91 |  29.11 |  62.03
+                                            |  53.06 |  46.94 |
+                                            |  53.06 |  76.67 |
+                                   ---------+--------+--------+
+                                          2 |     15 |      5 |     20
+                                            |  18.99 |   6.33 |  25.32
+                                            |  75.00 |  25.00 |
+                                            |  30.61 |  16.67 |
+                                   ---------+--------+--------+
+                                   Total          49       30       79
+                                               62.03    37.97   100.00
+
+
+                                 Statistics for Table of insulin_cat by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     2      4.4728    0.1068
+                                 Likelihood Ratio Chi-Square    2      4.6564    0.0975
+                                 Mantel-Haenszel Chi-Square     1      0.0928    0.7607
+                                 Phi Coefficient                       0.2379
+                                 Contingency Coefficient               0.2315
+                                 Cramer's V                            0.2379
+
+                                                    Sample Size = 79
+
+
+                                         Table of strip_brand by cgm_conversion
+
+                                    strip_brand(Brand of testing strips)
+                                              cgm_conversion(CGM conversion: 0 or 1)
+
+                                    Frequency|
+                                    Percent  |
+                                    Row Pct  |
+                                    Col Pct  |       0|       1|  Total
+                                    ---------+--------+--------+
+                                    ACCU-CHEK|      9 |      1 |     10
+                                             |  11.39 |   1.27 |  12.66
+                                             |  90.00 |  10.00 |
+                                             |  18.37 |   3.33 |
+                                    ---------+--------+--------+
+                                    CONTOUR  |      1 |      8 |      9
+                                             |   1.27 |  10.13 |  11.39
+                                             |  11.11 |  88.89 |
+                                             |   2.04 |  26.67 |
+                                    ---------+--------+--------+
+                                    FREESTYLE|      8 |      3 |     11
+                                             |  10.13 |   3.80 |  13.92
+                                             |  72.73 |  27.27 |
+                                             |  16.33 |  10.00 |
+                                    ---------+--------+--------+
+                                    N/A      |      4 |      3 |      7
+                                             |   5.06 |   3.80 |   8.86
+                                             |  57.14 |  42.86 |
+                                             |   8.16 |  10.00 |
+                                    ---------+--------+--------+
+                                    OTHER    |      6 |      4 |     10
+                                             |   7.59 |   5.06 |  12.66
+                                             |  60.00 |  40.00 |
+                                             |  12.24 |  13.33 |
+                                    ---------+--------+--------+
+                                    PRODIGY  |      4 |      7 |     11
+                                             |   5.06 |   8.86 |  13.92
+                                             |  36.36 |  63.64 |
+                                             |   8.16 |  23.33 |
+                                    ---------+--------+--------+
+                                    TRUE     |     10 |      0 |     10
+                                             |  12.66 |   0.00 |  12.66
+                                             | 100.00 |   0.00 |
+                                             |  20.41 |   0.00 |
+                                    ---------+--------+--------+
+                                    UNISTRIP |      7 |      4 |     11
+                                             |   8.86 |   5.06 |  13.92
+                                             |  63.64 |  36.36 |
+                                             |  14.29 |  13.33 |
+                                    ---------+--------+--------+
+                                    Total          49       30       79
+                                                62.03    37.97   100.00
+
+                                 Statistics for Table of strip_brand by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     7     23.0607    0.0017
+                                 Likelihood Ratio Chi-Square    7     27.3688    0.0003
+                                 Mantel-Haenszel Chi-Square     1      0.3341    0.5632
+                                 Phi Coefficient                       0.5403
+                                 Contingency Coefficient               0.4753
+                                 Cramer's V                            0.5403
+
+                                  WARNING: 56% of the cells have expected counts less
+                                           than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 79
+
+
+                                         Table of insurance_2 by cgm_conversion
+
+                                 insurance_2(Type of insurance)
+                                                cgm_conversion(CGM conversion: 0 or 1)
+
+                                 Frequency     |
+                                 Percent       |
+                                 Row Pct       |
+                                 Col Pct       |       0|       1|  Total
+                                 --------------+--------+--------+
+                                 COMMERCIAL INS|     36 |     11 |     47
+                                               |  45.57 |  13.92 |  59.49
+                                               |  76.60 |  23.40 |
+                                               |  73.47 |  36.67 |
+                                 --------------+--------+--------+
+                                 GOVERNMENT INS|     13 |     19 |     32
+                                               |  16.46 |  24.05 |  40.51
+                                               |  40.63 |  59.38 |
+                                               |  26.53 |  63.33 |
+                                 --------------+--------+--------+
+                                 Total               49       30       79
+                                                  62.03    37.97   100.00
+
+
+                                 Statistics for Table of insurance_2 by cgm_conversion
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1     10.4582    0.0012
+                                 Likelihood Ratio Chi-Square    1     10.5260    0.0012
+                                 Continuity Adj. Chi-Square     1      8.9868    0.0027
+                                 Mantel-Haenszel Chi-Square     1     10.3258    0.0013
+                                 Phi Coefficient                       0.3638
+                                 Contingency Coefficient               0.3419
+                                 Cramer's V                            0.3638
+
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        36
+                                           Left-sided Pr <= F          0.9998
+                                           Right-sided Pr >= F         0.0013
+
+                                           Table Probability (P)       0.0011
+                                           Two-sided Pr <= P           0.0020
+
+                                                    Sample Size = 79
+
